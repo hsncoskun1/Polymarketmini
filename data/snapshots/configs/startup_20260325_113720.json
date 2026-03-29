@@ -1,0 +1,13 @@
+{
+  "app_name": "PolymarketBot",
+  "app_version": "0.1.0",
+  "environment": "development",
+  "simulation_mode": true,
+  "safe_mode": false,
+  "manual_approval_mode": false,
+  "database_url": "sqlite:///data/polymarketbot.db",
+  "default_min_probability": 0.9,
+  "default_position_size_usdc": 5.0,
+  "daily_loss_limit_usdc": 50.0,
+  "timestamp": "2026-03-25T11:37:20.477273+00:00"
+}

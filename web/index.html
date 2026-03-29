@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polymarket Bot</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <span class="logo">&#9670; Polymarket Bot</span>
+      <span id="system-mode-badge" class="pill pill-green">LIVE</span>
+    </div>
+    <div class="header-right">
+      <span id="last-updated" class="text-muted">--</span>
+      <button id="btn-pause" class="btn btn-warning btn-sm" onclick="pauseSystem()">Pause</button>
+      <button id="btn-resume" class="btn btn-success btn-sm" onclick="resumeSystem()" style="display:none">Resume</button>
+      <button id="btn-emergency" class="btn btn-danger btn-sm" onclick="emergencyStop()">Emergency Stop</button>
+      <button id="btn-toggle-loop" class="btn btn-secondary btn-sm" onclick="toggleLoop()">Stop Loop</button>
+    </div>
+  </header>
+
+  <!-- REFRESH BAR -->
+  <div class="refresh-bar">
+    <div id="refresh-progress" class="refresh-progress"></div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- SYSTEM STATUS ROW -->
+    <section class="section">
+      <h2 class="section-title">System Status</h2>
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-label">Loop Status</div>
+          <div id="stat-loop-status" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Loop Ticks</div>
+          <div id="stat-loop-ticks" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tracker Ticks</div>
+          <div id="stat-tracker-ticks" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Error Storm</div>
+          <div id="stat-error-storm" class="stat-value">--</div>
+        </div>
+      </div>
+
+      <!-- Flags Row -->
+      <div class="flags-row" id="flags-row">
+        <span class="flag-item" id="flag-safe-mode">Safe Mode: <span class="pill pill-green">OFF</span></span>
+        <span class="flag-item" id="flag-exit-only">Exit Only: <span class="pill pill-green">OFF</span></span>
+      </div>
+    </section>
+
+    <!-- POSITIONS & ORDERS -->
+    <section class="section">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-label">Open Positions</div>
+          <div id="stat-open-positions" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Today P&amp;L</div>
+          <div id="stat-today-pnl" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Realized</div>
+          <div id="stat-total-realized" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Win Rate</div>
+          <div id="stat-win-rate" class="stat-value">--</div>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="stat-card">
+          <div class="stat-label">Today Orders</div>
+          <div id="stat-today-orders" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Fill Rate</div>
+          <div id="stat-fill-rate" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Simulated Orders</div>
+          <div id="stat-simulated-orders" class="stat-value">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRY -->
+    <section class="section">
+      <h2 class="section-title">Market Registry</h2>
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-label">Total Markets</div>
+          <div id="stat-total-markets" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tradeable</div>
+          <div id="stat-tradeable" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Blacklisted</div>
+          <div id="stat-blacklisted" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Stale</div>
+          <div id="stat-stale" class="stat-value">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-COLUMN: Signals + Open Positions -->
+    <div class="grid-2">
+
+      <!-- RECENT SIGNALS -->
+      <section class="section">
+        <h2 class="section-title">Recent Signals</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Market</th>
+                <th>Signal</th>
+                <th>Confidence</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="signals-tbody">
+              <tr><td colspan="4" class="text-muted text-center">No signals yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- OPEN POSITIONS -->
+      <section class="section">
+        <h2 class="section-title">Open Positions</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Market</th>
+                <th>Side</th>
+                <th>Entry</th>
+                <th>Current</th>
+                <th>Unr. P&amp;L</th>
+              </tr>
+            </thead>
+            <tbody id="positions-tbody">
+              <tr><td colspan="5" class="text-muted text-center">No open positions</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RECENT ORDERS -->
+    <section class="section">
+      <h2 class="section-title">Recent Orders</h2>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Client Order ID</th>
+              <th>Market</th>
+              <th>Side</th>
+              <th>Price</th>
+              <th>Size (USDC)</th>
+              <th>Status</th>
+              <th>Mode</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <tr><td colspan="8" class="text-muted text-center">No orders yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RECENT INTERVENTIONS -->
+    <section class="section">
+      <h2 class="section-title">Recent Interventions</h2>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Target</th>
+              <th>Reason</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="interventions-tbody">
+            <tr><td colspan="4" class="text-muted text-center">No interventions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MARKET LIST -->
+    <section class="section">
+      <h2 class="section-title">Market Details
+        <span id="market-count" class="text-muted" style="font-size:0.85rem;font-weight:400;margin-left:8px"></span>
+      </h2>
+      <div id="market-list" class="market-list">
+        <div class="text-muted text-center" style="padding:24px">Loading markets...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

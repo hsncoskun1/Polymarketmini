@@ -1,0 +1,52 @@
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.17
+
+# ── Pydantic & Settings ───────────────────────────────────────────────────────
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# ── Veritabanı ────────────────────────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.36
+aiosqlite==0.20.0           # SQLite async sürücü (dev)
+asyncpg==0.30.0             # PostgreSQL async sürücü (prod)
+alembic==1.14.0             # DB migration
+
+# ── HTTP İstemcisi ────────────────────────────────────────────────────────────
+httpx==0.28.1
+aiohttp==3.11.10
+
+# ── WebSocket ─────────────────────────────────────────────────────────────────
+websockets==14.1
+
+# ── Polymarket CLOB SDK ───────────────────────────────────────────────────────
+# py-clob-client==0.x.x  # Faz 4'te eklenecek (auth + order gönderimi için)
+
+# ── Kriptografi / İmzalama ────────────────────────────────────────────────────
+eth-account==0.13.4
+web3==7.6.0
+
+# ── Zamanlama & Async ─────────────────────────────────────────────────────────
+APScheduler==3.10.4
+
+# ── Veri İşleme ───────────────────────────────────────────────────────────────
+python-dateutil==2.9.0.post0
+
+# ── Güvenlik ──────────────────────────────────────────────────────────────────
+cryptography==44.0.0
+python-dotenv==1.0.1
+
+# ── Loglama ───────────────────────────────────────────────────────────────────
+structlog==24.4.0           # Opsiyonel: daha gelişmiş structured log
+
+# ── Test ──────────────────────────────────────────────────────────────────────
+pytest==8.3.4
+pytest-asyncio==1.3.0
+pytest-httpx==0.35.0
+httpx==0.28.1
+
+# ── Geliştirici araçları ──────────────────────────────────────────────────────
+black==24.10.0
+ruff==0.8.4
+mypy==1.13.0

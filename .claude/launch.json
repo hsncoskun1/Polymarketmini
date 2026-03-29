@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "polymarketbot",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["run.py", "--sim", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}
